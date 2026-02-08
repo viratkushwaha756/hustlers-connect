@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HustlersConnect Services: Backend management, content strategy, brand deals, monetization systems, and operational delegation for high-performing creators.">
+    <title>Services - HustlersConnect Creator Backend Solutions</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="service.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Fish Animation CSS - Enhanced for services page */
+        .fish-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+        
+        .fish {
+            position: absolute;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        /* 10 Fish with different sizes and speeds */
+        .fish-1 { width: 85px; height: 42px; animation: swimAcross1 38s linear infinite; animation-delay: 0s; z-index: 9999; }
+        .fish-2 { width: 75px; height: 37px; animation: swimAcross2 42s linear infinite; animation-delay: 3s; z-index: 9999; }
+        .fish-3 { width: 65px; height: 32px; animation: swimAcross3 33s linear infinite; animation-delay: 6s; z-index: 9999; }
+        .fish-4 { width: 95px; height: 47px; animation: swimAcross4 47s linear infinite; animation-delay: 9s; z-index: 9999; }
+        .fish-5 { width: 55px; height: 27px; animation: swimAcross5 28s linear infinite; animation-delay: 12s; z-index: 9999; }
+        .fish-6 { width: 70px; height: 35px; animation: swimAcross6 36s linear infinite; animation-delay: 15s; z-index: 9999; }
+        .fish-7 { width: 80px; height: 40px; animation: swimAcross7 40s linear infinite; animation-delay: 18s; z-index: 9999; }
+        .fish-8 { width: 60px; height: 30px; animation: swimAcross8 31s linear infinite; animation-delay: 21s; z-index: 9999; }
+        .fish-9 { width: 90px; height: 45px; animation: swimAcross9 44s linear infinite; animation-delay: 24s; z-index: 9999; }
+        .fish-10 { width: 50px; height: 25px; animation: swimAcross10 26s linear infinite; animation-delay: 27s; z-index: 9999; }
+        
+        /* Different starting positions */
+        .fish-1 { top: 15%; left: -100px; }
+        .fish-2 { top: 30%; left: -150px; }
+        .fish-3 { top: 60%; left: -80px; }
+        .fish-4 { top: 25%; left: -200px; }
+        .fish-5 { top: 75%; left: -60px; }
+        .fish-6 { top: 40%; left: -120px; }
+        .fish-7 { top: 85%; left: -180px; }
+        .fish-8 { top: 50%; left: -90px; }
+        .fish-9 { top: 20%; left: -250px; }
+        .fish-10 { top: 65%; left: -70px; }
+        
+        .fish-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Different colored fish bodies - services theme */
+        .fish-1 .fish-body-main, .fish-1 .fish-tail { background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); } /* Brand Primary */
+        .fish-2 .fish-body-main, .fish-2 .fish-tail { background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%); } /* Action/CTA */
+        .fish-3 .fish-body-main, .fish-3 .fish-tail { background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); } /* Growth */
+        .fish-4 .fish-body-main, .fish-4 .fish-tail { background: linear-gradient(90deg, #f46b45 0%, #eea849 100%); } /* Energy */
+        .fish-5 .fish-body-main, .fish-5 .fish-tail { background: linear-gradient(90deg, #8A2BE2 0%, #DA70D6 100%); } /* Premium */
+        .fish-6 .fish-body-main, .fish-6 .fish-tail { background: linear-gradient(90deg, #20B2AA 0%, #00CED1 100%); } /* Trust */
+        .fish-7 .fish-body-main, .fish-7 .fish-tail { background: linear-gradient(90deg, #FF4500 0%, #FF8C00 100%); } /* Urgency */
+        .fish-8 .fish-body-main, .fish-8 .fish-tail { background: linear-gradient(90deg, #9C27B0 0%, #E91E63 100%); } /* Innovation */
+        .fish-9 .fish-body-main, .fish-9 .fish-tail { background: linear-gradient(90deg, #3F51B5 0%, #2196F3 100%); } /* Professional */
+        .fish-10 .fish-body-main, .fish-10 .fish-tail { background: linear-gradient(90deg, #009688 0%, #4CAF50 100%); } /* Success */
+        
+        .fish-body-main {
+            position: absolute;
+            width: 70%;
+            height: 100%;
+            border-radius: 50% 40% 40% 50%;
+            right: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .fish-tail {
+            position: absolute;
+            left: 0;
+            top: 20%;
+            width: 25%;
+            height: 60%;
+            border-radius: 50% 10% 10% 50%;
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+        
+        .fish-fin {
+            position: absolute;
+            top: 15%;
+            right: 20%;
+            width: 15%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+        
+        .fish-eye {
+            position: absolute;
+            width: 12%;
+            height: 25%;
+            background: white;
+            border-radius: 50%;
+            top: 35%;
+            right: 10%;
+            z-index: 2;
+        }
+        
+        .fish-eye:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background: #0d0d2b;
+            border-radius: 50%;
+            top: 25%;
+            left: 25%;
+        }
+        
+        /* Bubble styles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp 4s infinite ease-in-out;
+        }
+        
+        /* Matching colored bubbles for each fish */
+        .fish-1 .bubble-1, .fish-1 .bubble-2, .fish-1 .bubble-3 { background: rgba(106, 17, 203, 0.15); }
+        .fish-2 .bubble-1, .fish-2 .bubble-2 { background: rgba(255, 65, 108, 0.15); }
+        .fish-3 .bubble-1, .fish-3 .bubble-2 { background: rgba(17, 153, 142, 0.15); }
+        .fish-4 .bubble-1, .fish-4 .bubble-2, .fish-4 .bubble-3 { background: rgba(244, 107, 69, 0.15); }
+        .fish-5 .bubble-1, .fish-5 .bubble-2 { background: rgba(138, 43, 226, 0.15); }
+        .fish-6 .bubble-1, .fish-6 .bubble-2 { background: rgba(32, 178, 170, 0.15); }
+        .fish-7 .bubble-1, .fish-7 .bubble-2, .fish-7 .bubble-3 { background: rgba(255, 69, 0, 0.15); }
+        .fish-8 .bubble-1, .fish-8 .bubble-2 { background: rgba(156, 39, 176, 0.15); }
+        .fish-9 .bubble-1, .fish-9 .bubble-2, .fish-9 .bubble-3 { background: rgba(63, 81, 181, 0.15); }
+        .fish-10 .bubble-1, .fish-10 .bubble-2 { background: rgba(0, 150, 136, 0.15); }
+        
+        .bubble-1 { width: 10px; height: 10px; top: 15px; right: 40px; animation-delay: 0s; }
+        .bubble-2 { width: 8px; height: 8px; top: 25px; right: 20px; animation-delay: 1s; }
+        .bubble-3 { width: 6px; height: 6px; top: 10px; right: 10px; animation-delay: 2s; }
+        
+        /* Fish swimming animations */
+        @keyframes swimAcross1 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -100px; }
+            25% { transform: translateX(0) translateY(40px) scale(1); }
+            50% { transform: translateX(0) translateY(-20px) scale(0.95); }
+            75% { transform: translateX(0) translateY(30px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross2 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -150px; }
+            20% { transform: translateX(0) translateY(-30px) scale(1); }
+            40% { transform: translateX(0) translateY(20px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-25px) scale(1); }
+            80% { transform: translateX(0) translateY(15px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross3 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -80px; }
+            30% { transform: translateX(0) translateY(25px) scale(1); }
+            60% { transform: translateX(0) translateY(-15px) scale(0.95); }
+            90% { transform: translateX(0) translateY(20px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross4 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -200px; }
+            15% { transform: translateX(0) translateY(-35px) scale(1); }
+            35% { transform: translateX(0) translateY(25px) scale(0.9); }
+            55% { transform: translateX(0) translateY(-20px) scale(1); }
+            75% { transform: translateX(0) translateY(30px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross5 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -60px; }
+            25% { transform: translateX(0) translateY(20px) scale(1); }
+            50% { transform: translateX(0) translateY(-10px) scale(0.95); }
+            75% { transform: translateX(0) translateY(15px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross6 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -120px; }
+            20% { transform: translateX(0) translateY(-25px) scale(1); }
+            40% { transform: translateX(0) translateY(15px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-20px) scale(1); }
+            80% { transform: translateX(0) translateY(10px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross7 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -180px; }
+            25% { transform: translateX(0) translateY(30px) scale(1); }
+            50% { transform: translateX(0) translateY(-25px) scale(0.95); }
+            75% { transform: translateX(0) translateY(35px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross8 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -90px; }
+            30% { transform: translateX(0) translateY(20px) scale(1); }
+            60% { transform: translateX(0) translateY(-15px) scale(0.95); }
+            90% { transform: translateX(0) translateY(25px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross9 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -250px; }
+            20% { transform: translateX(0) translateY(-40px) scale(1); }
+            40% { transform: translateX(0) translateY(30px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-35px) scale(1); }
+            80% { transform: translateX(0) translateY(25px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross10 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -70px; }
+            25% { transform: translateX(0) translateY(15px) scale(1); }
+            50% { transform: translateX(0) translateY(-8px) scale(0.95); }
+            75% { transform: translateX(0) translateY(12px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        /* Fast swim animation when touched */
+        @keyframes swimFastEscape {
+            0% { transform: translateX(0) translateY(0) scale(1); opacity: 1; }
+            25% { transform: translateX(60px) translateY(-20px) scale(1.1); opacity: 0.9; }
+            50% { transform: translateX(120px) translateY(15px) scale(1.2); opacity: 0.8; }
+            75% { transform: translateX(180px) translateY(-10px) scale(1.1); opacity: 0.9; }
+            100% { transform: translateX(240px) translateY(0) scale(1); opacity: 1; left: calc(100% + 240px); }
+        }
+        
+        /* Panic animation (extra fast) */
+        @keyframes swimPanic {
+            0% { transform: translateX(0) translateY(0) scale(1.1); }
+            20% { transform: translateX(50px) translateY(-15px) scale(1.2); }
+            40% { transform: translateX(100px) translateY(10px) scale(1.3); }
+            60% { transform: translateX(150px) translateY(-8px) scale(1.2); }
+            80% { transform: translateX(200px) translateY(12px) scale(1.1); }
+            100% { transform: translateX(250px) translateY(0) scale(1); left: calc(100% + 250px); }
+        }
+        
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-25px); opacity: 1; }
+        }
+        
+        .fish:hover .fish-body-main {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .fish.escaped {
+            animation: swimFastEscape 2s forwards ease-out !important;
+            z-index: 10000 !important;
+        }
+        
+        .fish.panic {
+            animation: swimPanic 1.5s forwards ease-out !important;
+            z-index: 10001 !important;
+        }
+        
+        .fish.escaped .fish-body-main,
+        .fish.panic .fish-body-main {
+            filter: brightness(1.3);
+        }
+        
+        /* Background bubbles */
+        .background-bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatRandom 15s infinite ease-in-out;
+            opacity: 0.08;
+        }
+        
+        @media (max-width: 768px) {
+            .fish-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fish Animation Container - Enhanced with 10 fish -->
+    <div class="fish-container" id="fishContainer">
+        <!-- Fish 1 -->
+        <div class="fish fish-1">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 2 -->
+        <div class="fish fish-2">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 3 -->
+        <div class="fish fish-3">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 4 -->
+        <div class="fish fish-4">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 5 -->
+        <div class="fish fish-5">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 6 -->
+        <div class="fish fish-6">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 7 -->
+        <div class="fish fish-7">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 8 -->
+        <div class="fish fish-8">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 9 -->
+        <div class="fish fish-9">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <!-- Fish 10 -->
+        <div class="fish fish-10">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">HustlersConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="testimonial.html">Testimonial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-3" href="contact.html" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">Get In Touch</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="services-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center">
+                    <div class="tag-badge">
+                        <span class="badge-text">SERVICES</span>
+                        <span class="badge-label">Premium Creator Solutions</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Your Backend, Not Your Vendor</span>
+                    </h1>
+                    <p class="hero-description">
+                        HustlersConnect operates as your backend. Not a vendor. Not a freelancer. We take control of the systems that turn visibility into leverage, income, and scale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <p class="overview-text">
+                        We don't sell tasks. We take responsibility. Application-based onboarding, limited creator roster, long-term partnerships only.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div class="service-number">1</div>
+                <h2 class="service-title">Creator Backend Management</h2>
+                <h3 class="service-subtitle">Your Business, Structured</h3>
+                <p class="service-description">
+                    HustlersConnect functions as the operational backbone of your personal brand. We handle strategic planning and execution oversight, backend coordination across content, deals, and launches, workflow structuring and delegation, and day-to-day operational decision support.
+                </p>
+                <ul class="service-points">
+                    <li>Strategic planning and execution oversight</li>
+                    <li>Backend coordination across content, deals, and launches</li>
+                    <li>Workflow structuring and delegation</li>
+                    <li>Day-to-day operational decision support</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        You stop running everything yourself. Your brand starts operating like a business.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div class="service-number">2</div>
+                <h2 class="service-title">Content Strategy & Brand Positioning</h2>
+                <h3 class="service-subtitle">Visibility With Direction</h3>
+                <p class="service-description">
+                    We don't manage posts. We design content ecosystems that compound authority and income. This includes strategic content direction and narrative control, authority and premium positioning, growth aligned with monetization goals, and trend leverage without brand dilution.
+                </p>
+                <ul class="service-points">
+                    <li>Strategic content direction and narrative control</li>
+                    <li>Authority and premium positioning</li>
+                    <li>Growth aligned with monetization goals</li>
+                    <li>Trend leverage without brand dilution</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        Content is no longer random or reactive. Every piece serves a long-term plan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div class="service-number">3</div>
+                <h2 class="service-title">Brand Deal Strategy & Negotiation</h2>
+                <h3 class="service-subtitle">Pricing Power Without Emotion</h3>
+                <p class="service-description">
+                    We represent your interests in brand collaborations. We manage pricing strategy and minimum deal thresholds, negotiation and communication with brands, deliverable packaging and scope control, and brand alignment and deal filtering.
+                </p>
+                <ul class="service-points">
+                    <li>Pricing strategy and minimum deal thresholds</li>
+                    <li>Negotiation and communication with brands</li>
+                    <li>Deliverable packaging and scope control</li>
+                    <li>Brand alignment and deal filtering</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        We act as your buffer, negotiator, and authority proxy. This removes emotional pressure and protects brand value.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div class="service-number">4</div>
+                <h2 class="service-title">Monetization & Income Systems</h2>
+                <h3 class="service-subtitle">Beyond Brand Deals</h3>
+                <p class="service-description">
+                    We help creators build income streams they control. We structure masterclasses and workshops, courses and digital products, paid events and experiences, pricing tiers and offer clarity, and funnel logic and promotion strategy.
+                </p>
+                <ul class="service-points">
+                    <li>Masterclasses and workshops</li>
+                    <li>Courses and digital products</li>
+                    <li>Paid events and experiences</li>
+                    <li>Pricing tiers and offer clarity</li>
+                    <li>Funnel logic and promotion strategy</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        This shifts creators from sponsored income to owned income.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div class="service-number">5</div>
+                <h2 class="service-title">Ownership & Asset Building</h2>
+                <h3 class="service-subtitle">Control Outside Platforms</h3>
+                <p class="service-description">
+                    Visibility without ownership is fragile. We help creators build centralized brand assets, lead capture systems, off-platform audience control, and long-term brand equity.
+                </p>
+                <ul class="service-points">
+                    <li>Centralized brand assets</li>
+                    <li>Lead capture systems</li>
+                    <li>Off-platform audience control</li>
+                    <li>Long-term brand equity</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        Platforms bring attention. Ownership creates leverage.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div class="service-number">6</div>
+                <h2 class="service-title">Operational Delegation & Load Reduction</h2>
+                <h3 class="service-subtitle">The Real Value</h3>
+                <p class="service-description">
+                    This is what creators pay for. We take over planning and coordination, scheduling and execution support, communication management, and backend operations.
+                </p>
+                <ul class="service-points">
+                    <li>Planning and coordination</li>
+                    <li>Scheduling and execution support</li>
+                    <li>Communication management</li>
+                    <li>Backend operations</li>
+                </ul>
+                <div class="service-highlight">
+                    <p class="highlight-text">
+                        In practical terms: We remove 60–80% of your operational workload. Less chaos. More focus. More scale.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How We Work Section -->
+    <section class="how-we-work">
+        <div class="container">
+            <h2 class="section-title">How We Work</h2>
+            <div class="work-principles">
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3 class="principle-title">Application-Based</h3>
+                    <p class="principle-text">
+                        We only work with creators who fit our criteria. No open applications, only strategic partnerships.
+                    </p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-users-slash"></i>
+                    </div>
+                    <h3 class="principle-title">Limited Roster</h3>
+                    <p class="principle-text">
+                        We maintain a small, exclusive client list to ensure maximum attention and results for each creator.
+                    </p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="principle-title">Long-Term Focus</h3>
+                    <p class="principle-text">
+                        We only engage in minimum 6-month partnerships. Real transformation requires time and commitment.
+                    </p>
+                </div>
+                
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="principle-title">Full Responsibility</h3>
+                    <p class="principle-text">
+                        We don't sell tasks or hours. We take full responsibility for outcomes and business growth.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="cta-title">Ready to Delegate Your Backend?</h2>
+                    <p class="cta-description">
+                        If you're a high-performing creator ready to stop managing everything yourself and start building a real business, let's talk about how we can become your operational backbone.
+                    </p>
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                        <a href="contact.html" class="btn btn-primary">Apply for Partnership</a>
+                        <a href="faq.html" class="btn btn-outline">Read FAQs First</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="footer-brand">Hustler</h3>
+                    <p class="footer-description">
+                        Premium Creator Growth & Monetization Agency for high-performing beauty creators and personal brands.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="testimonial.html">Testimonials</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title">For Serious Creators</h4>
+                    <p class="footer-description" style="margin-bottom: 1.5rem;">
+                        Application-based partnerships only. Minimum 6-month commitment required.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary" style="padding: 0.8rem 2rem !important;">Begin Application</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="footer-copyright">&copy; 2025 HustlersConnect. All rights reserved. Creator Backend Agency.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Simple fade-in for service cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards for fade-in
+        document.querySelectorAll('.service-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = `opacity 0.5s ease ${index * 0.1}s, transform 0.5s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // ENHANCED FISH ANIMATION JAVASCRIPT - Fast Escape on Touch
+        document.addEventListener('DOMContentLoaded', function() {
+            const fishContainer = document.getElementById('fishContainer');
+            const fishElements = document.querySelectorAll('.fish');
+            
+            // Create background bubbles
+            createBackgroundBubbles();
+            
+            // Fish interaction - escape on touch
+            fishElements.forEach(fish => {
+                // Mouse hover - fast escape
+                fish.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('escaped') && !this.classList.contains('panic')) {
+                        makeFishEscape(this, 'normal');
+                    }
+                });
+                
+                // Touch event for mobile - faster escape
+                fish.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    if (!this.classList.contains('escaped') && !this.classList.contains('panic')) {
+                        makeFishEscape(this, 'panic');
+                    }
+                });
+                
+                // Click for color change (subtle)
+                fish.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (!this.classList.contains('escaped') && !this.classList.contains('panic')) {
+                        const fishBody = this.querySelector('.fish-body-main');
+                        const fishTail = this.querySelector('.fish-tail');
+                        
+                        // Temporarily brighten
+                        fishBody.style.filter = 'brightness(1.4)';
+                        fishTail.style.filter = 'brightness(1.4)';
+                        
+                        setTimeout(() => {
+                            fishBody.style.filter = '';
+                            fishTail.style.filter = '';
+                        }, 500);
+                    }
+                });
+            });
+            
+            // Function to make fish escape fast
+            function makeFishEscape(fishElement, escapeType) {
+                // Add appropriate class based on escape type
+                if (escapeType === 'panic') {
+                    fishElement.classList.add('panic');
+                } else {
+                    fishElement.classList.add('escaped');
+                }
+                
+                // Create escape bubbles
+                createEscapeBubbles(fishElement);
+                
+                // After escape animation, reset fish
+                setTimeout(() => {
+                    if (fishElement.parentNode) {
+                        fishElement.classList.remove('escaped', 'panic');
+                        
+                        // Get fish class for animation
+                        const animationClass = Array.from(fishElement.classList).find(cls => cls.startsWith('fish-'));
+                        
+                        // Reset animation
+                        fishElement.style.animation = 'none';
+                        void fishElement.offsetWidth; // Trigger reflow
+                        
+                        // Set new position (off screen to right)
+                        fishElement.style.left = '100%';
+                        fishElement.style.top = Math.random() * 80 + 10 + '%';
+                        
+                        // Get animation duration
+                        const duration = getAnimationDuration(animationClass);
+                        
+                        // Restart original animation with delay
+                        setTimeout(() => {
+                            fishElement.style.animation = `${getAnimationName(animationClass)} ${duration}s linear infinite`;
+                        }, 500);
+                    }
+                }, escapeType === 'panic' ? 1500 : 2000);
+            }
+            
+            // Create escape bubbles
+            function createEscapeBubbles(fishElement) {
+                const rect = fishElement.getBoundingClientRect();
+                const fishColor = window.getComputedStyle(fishElement.querySelector('.fish-body-main')).backgroundImage;
+                const bubbleCount = 15; // More bubbles for escape
+                
+                for (let i = 0; i < bubbleCount; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    bubble.style.position = 'absolute';
+                    bubble.style.width = Math.random() * 10 + 3 + 'px';
+                    bubble.style.height = bubble.style.width;
+                    bubble.style.left = rect.left + Math.random() * 80 - 40 + 'px';
+                    bubble.style.top = rect.top + Math.random() * 60 - 30 + 'px';
+                    
+                    // Use fish color or white for escape bubbles
+                    if (Math.random() > 0.5) {
+                        bubble.style.background = fishColor.replace('linear-gradient', 'radial-gradient').replace('90deg', 'circle');
+                        bubble.style.opacity = '0.3';
+                    } else {
+                        bubble.style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+                    }
+                    
+                    bubble.style.borderRadius = '50%';
+                    bubble.style.animation = `floatUp ${Math.random() * 1.5 + 0.5}s forwards ease-out`;
+                    
+                    fishContainer.appendChild(bubble);
+                    
+                    // Remove bubble after animation
+                    setTimeout(() => {
+                        if (bubble.parentNode) {
+                            bubble.parentNode.removeChild(bubble);
+                        }
+                    }, 2000);
+                }
+            }
+            
+            // Create background bubbles
+            function createBackgroundBubbles() {
+                for (let i = 0; i < 20; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'background-bubble';
+                    bubble.style.width = Math.random() * 20 + 5 + 'px';
+                    bubble.style.height = bubble.style.width;
+                    bubble.style.left = Math.random() * 100 + '%';
+                    bubble.style.top = Math.random() * 100 + '%';
+                    
+                    // Random service-themed colors
+                    const colors = [
+                        'rgba(106, 17, 203, 0.08)',  // Primary brand
+                        'rgba(37, 117, 252, 0.08)',  // Secondary brand
+                        'rgba(255, 65, 108, 0.08)',  // Action/CTA
+                        'rgba(17, 153, 142, 0.08)',  // Growth
+                        'rgba(244, 107, 69, 0.08)',  // Energy
+                        'rgba(255, 255, 255, 0.05)'  // Neutral
+                    ];
+                    
+                    bubble.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    bubble.style.animation = `floatUp ${Math.random() * 20 + 10}s infinite ease-in-out`;
+                    bubble.style.animationDelay = Math.random() * 10 + 's';
+                    
+                    fishContainer.appendChild(bubble);
+                }
+            }
+            
+            // Helper functions
+            function getAnimationDuration(fishClass) {
+                switch(fishClass) {
+                    case 'fish-1': return 38;
+                    case 'fish-2': return 42;
+                    case 'fish-3': return 33;
+                    case 'fish-4': return 47;
+                    case 'fish-5': return 28;
+                    case 'fish-6': return 36;
+                    case 'fish-7': return 40;
+                    case 'fish-8': return 31;
+                    case 'fish-9': return 44;
+                    case 'fish-10': return 26;
+                    default: return 35;
+                }
+            }
+            
+            function getAnimationName(fishClass) {
+                return fishClass.replace('-', 'Across');
+            }
+            
+            // Random fish movement variations
+            setInterval(() => {
+                if (Math.random() > 0.8) {
+                    const randomFish = fishElements[Math.floor(Math.random() * fishElements.length)];
+                    if (!randomFish.classList.contains('escaped') && !randomFish.classList.contains('panic')) {
+                        randomFish.style.animationPlayState = 'paused';
+                        setTimeout(() => {
+                            randomFish.style.animationPlayState = 'running';
+                        }, 1000);
+                    }
+                }
+            }, 15000);
+        });
+    </script>
+</body>
+</html>

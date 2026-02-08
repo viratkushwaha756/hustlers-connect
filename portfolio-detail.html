@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio project detail - Nubien AI Agency">
+    <title>Portfolio Project - Nubien</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Nubien</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="tag-badge mb-4">
+                        <span class="badge-text">CASE STUDY</span>
+                    </div>
+                    <h1 class="page-title" id="project-title">Project Title</h1>
+                    <p class="page-subtitle" id="project-subtitle">Project description and overview</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Hero Image -->
+    <section class="content-section" style="padding-top: 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 mb-5">
+                    <div class="hero-image-placeholder" style="border-radius: 20px; overflow: hidden;">
+                        <img src="https://via.placeholder.com/1200x600/4F1AD6/FFFFFF?text=Project+Hero+Image" alt="Project Hero" class="img-fluid" id="project-hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Details -->
+    <section class="content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="row mb-5">
+                        <div class="col-md-4 mb-4 mb-md-0">
+                            <h4 class="service-title mb-3">Client</h4>
+                            <p class="service-description" id="project-client">Client Name</p>
+                        </div>
+                        <div class="col-md-4 mb-4 mb-md-0">
+                            <h4 class="service-title mb-3">Industry</h4>
+                            <p class="service-description" id="project-industry">Industry Type</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h4 class="service-title mb-3">Year</h4>
+                            <p class="service-description" id="project-year">2025</p>
+                        </div>
+                    </div>
+
+                    <h2>Project Overview</h2>
+                    <p id="project-overview">
+                        This is where the detailed project overview will be displayed. The content will be dynamically loaded based on the project selected.
+                    </p>
+
+                    <h3>Challenge</h3>
+                    <p id="project-challenge">
+                        Describe the challenges the client was facing and what problems needed to be solved.
+                    </p>
+
+                    <h3>Solution</h3>
+                    <p id="project-solution">
+                        Explain the AI solution we developed, the technologies used, and the approach taken.
+                    </p>
+
+                    <h3>Results</h3>
+                    <p id="project-results">
+                        Share the outcomes, metrics, and impact of the solution. Include specific numbers and achievements.
+                    </p>
+
+                    <h3>Technologies Used</h3>
+                    <div class="row g-3 mb-5" id="project-technologies">
+                        <div class="col-auto">
+                            <span class="badge-text">Machine Learning</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge-text">Python</span>
+                        </div>
+                        <div class="col-auto">
+                            <span class="badge-text">TensorFlow</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-5" id="project-gallery">
+                        <div class="col-md-6">
+                            <div class="hero-image-placeholder" style="border-radius: 12px; overflow: hidden;">
+                                <img src="https://via.placeholder.com/600x400/4F1AD6/FFFFFF?text=Project+Image+1" alt="Project Image" class="img-fluid">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="hero-image-placeholder" style="border-radius: 12px; overflow: hidden;">
+                                <img src="https://via.placeholder.com/600x400/4F1AD6/FFFFFF?text=Project+Image+2" alt="Project Image" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="portfolio.html" class="btn btn-outline me-3">Back to Portfolio</a>
+                        <a href="contact.html" class="btn btn-primary">Start Your Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title mb-4">Frequently Asked Questions</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How long did this project take?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Project timelines vary based on complexity. This project was completed within the agreed timeframe, with regular updates and milestones throughout the development process.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What technologies were used?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We used cutting-edge AI and machine learning technologies tailored to the specific needs of this project. See the Technologies Used section above for details.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can you work on similar projects?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! We'd love to discuss how we can help with your project. Contact us to schedule a consultation and learn how we can apply similar solutions to your business.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="footer-brand mb-3">Nubien</h3>
+                    <p class="footer-description">
+                        Premium AI Agency & Studio delivering cutting-edge solutions for modern businesses.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title mb-3">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title mb-3">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title mb-3">Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="footer-copyright">&copy; 2025 Nubien. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/portfolio-detail.js"></script>
+</body>
+</html>
+

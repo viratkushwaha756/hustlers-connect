@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nubien Portfolio - Explore our AI projects, case studies, and innovative solutions. See how we transform businesses with cutting-edge technology.">
+    <title>Portfolio - Nubien</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Animate CSS for animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reuse the same CSS variables and base styles from about.html */
+        :root {
+            --primary-color: rgb(138, 43, 226);
+            --primary-gradient: linear-gradient(135deg, #8a2be2 0%, #00b4d8 50%, #00ff80 100%);
+            --primary-color-20: rgba(138, 43, 226, 0.2);
+            --primary-color-15: rgba(138, 43, 226, 0.15);
+            --primary-color-8: rgba(138, 43, 226, 0.08);
+            
+            --secondary-color: rgb(0, 180, 216);
+            --accent-color: rgb(0, 255, 128);
+            
+            --white: rgb(255, 255, 255);
+            --white-80: rgba(255, 255, 255, 0.8);
+            --white-60: rgba(255, 255, 255, 0.6);
+            --white-50: rgba(255, 255, 255, 0.5);
+            --white-30: rgba(255, 255, 255, 0.3);
+            --white-20: rgba(255, 255, 255, 0.2);
+            --white-15: rgba(255, 255, 255, 0.15);
+            --white-10: rgba(255, 255, 255, 0.1);
+            --white-8: rgba(255, 255, 255, 0.08);
+            --white-7: rgba(255, 255, 255, 0.07);
+            --white-5: rgba(255, 255, 255, 0.05);
+            --white-2: rgba(255, 255, 255, 0.02);
+            
+            --bg-dark: linear-gradient(135deg, #0c0c1d 0%, #1a0b2e 50%, #0a2540 100%);
+            --bg-darker: linear-gradient(135deg, #080816 0%, #0f0920 50%, #071e3d 100%);
+            --bg-black: rgb(5, 5, 15);
+            
+            --rgb-blue: rgba(0, 150, 255, 0.25);
+            --rgb-pink: rgba(255, 0, 180, 0.25);
+            --rgb-purple: rgba(160, 0, 255, 0.25);
+            --rgb-green: rgba(0, 255, 150, 0.25);
+            --rgb-orange: rgba(255, 150, 0, 0.25);
+            --rgb-cyan: rgba(0, 255, 255, 0.25);
+            --rgb-magenta: rgba(255, 0, 255, 0.25);
+            --rgb-yellow: rgba(255, 255, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* RGB Background Animation (same as about.html) */
+        .rgb-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 50%, var(--rgb-purple) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, var(--rgb-cyan) 0%, transparent 50%),
+                      radial-gradient(circle at 40% 80%, var(--rgb-pink) 0%, transparent 50%);
+        }
+
+        .rgb-particle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            animation: float-particle 20s infinite ease-in-out;
+            mix-blend-mode: screen;
+        }
+
+        .particle-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--rgb-purple);
+            top: 10%;
+            left: 5%;
+            animation: float-particle 25s infinite ease-in-out;
+        }
+
+        .particle-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--rgb-cyan);
+            top: 60%;
+            right: 10%;
+            animation: float-particle 20s infinite ease-in-out reverse;
+        }
+
+        .particle-3 {
+            width: 450px;
+            height: 450px;
+            background: var(--rgb-pink);
+            bottom: 15%;
+            left: 15%;
+            animation: float-particle 30s infinite ease-in-out;
+        }
+
+        .particle-4 {
+            width: 350px;
+            height: 350px;
+            background: var(--rgb-green);
+            top: 25%;
+            right: 20%;
+            animation: float-particle 22s infinite ease-in-out reverse;
+        }
+
+        .particle-5 {
+            width: 420px;
+            height: 420px;
+            background: var(--rgb-orange);
+            bottom: 35%;
+            right: 35%;
+            animation: float-particle 28s infinite ease-in-out;
+        }
+
+        .particle-6 {
+            width: 300px;
+            height: 300px;
+            background: var(--rgb-magenta);
+            top: 70%;
+            left: 70%;
+            animation: float-particle 18s infinite ease-in-out reverse;
+        }
+
+        .particle-7 {
+            width: 380px;
+            height: 380px;
+            background: var(--rgb-yellow);
+            top: 15%;
+            left: 80%;
+            animation: float-particle 24s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.3;
+            }
+            25% {
+                transform: translate(100px, 50px) scale(1.2) rotate(90deg);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(-60px, 120px) scale(0.9) rotate(180deg);
+                opacity: 0.4;
+            }
+            75% {
+                transform: translate(120px, -40px) scale(1.05) rotate(270deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Navigation (same as about.html) */
+        .navbar {
+            background: linear-gradient(135deg, rgba(12, 12, 29, 0.95) 0%, rgba(26, 11, 46, 0.95) 100%);
+            backdrop-filter: blur(20px) saturate(180%);
+            padding: 1.2rem 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            position: relative;
+            border-bottom: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        .navbar.scrolled {
+            background: linear-gradient(135deg, rgba(12, 12, 29, 0.98) 0%, rgba(26, 11, 46, 0.98) 100%);
+            box-shadow: 0 5px 30px rgba(138, 43, 226, 0.2);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            animation: text-glow-enhanced 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes text-glow-enhanced {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(138, 43, 226, 0.5))
+                       drop-shadow(0 0 10px rgba(0, 180, 216, 0.3));
+            }
+            100% {
+                filter: drop-shadow(0 0 15px rgba(138, 43, 226, 0.8))
+                       drop-shadow(0 0 25px rgba(0, 255, 128, 0.4))
+                       drop-shadow(0 0 35px rgba(0, 180, 216, 0.2));
+            }
+        }
+
+        .nav-link {
+            color: var(--white-80) !important;
+            font-weight: 600;
+            margin: 0 0.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white) !important;
+            background: rgba(138, 43, 226, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: pulse-width 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-width {
+            0%, 100% {
+                width: 40%;
+            }
+            50% {
+                width: 60%;
+            }
+        }
+
+        .navbar-toggler {
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: transparent;
+            padding: 150px 0 80px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 900px;
+            height: 900px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(120px);
+            animation: pulse-enhanced 10s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes pulse-enhanced {
+            0% {
+                opacity: 0.6;
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.15) rotate(180deg);
+            }
+        }
+
+        .page-title {
+            font-size: 4.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+            animation: fadeInUp-enhanced 1s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeInUp-enhanced {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .page-subtitle {
+            font-size: 1.35rem;
+            color: var(--white-80);
+            max-width: 750px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp-enhanced 1s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
+        }
+
+        /* Portfolio Tag */
+        .portfolio-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(0, 180, 216, 0.15) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            border-radius: 50px;
+            font-size: 0.95rem;
+            animation: fadeInUp-enhanced 0.8s ease-out 0.2s both;
+            backdrop-filter: blur(10px);
+        }
+
+        .portfolio-tag-text {
+            background: var(--primary-gradient);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            animation: badge-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badge-pulse {
+            0%, 100% {
+                box-shadow: 0 0 10px rgba(138, 43, 226, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(138, 43, 226, 0.6),
+                            0 0 30px rgba(0, 180, 216, 0.4);
+            }
+        }
+
+        .portfolio-tag-label {
+            color: var(--white-80);
+            font-weight: 600;
+        }
+
+        /* Buttons (same as about.html) */
+        .btn-primary {
+            background: var(--primary-gradient);
+            border: none;
+            color: var(--white);
+            padding: 1rem 2.5rem !important;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            min-width: 180px;
+            max-width: 200px;
+            font-size: 1rem;
+            animation: button-glow 4s ease-in-out infinite;
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes button-glow {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(138, 43, 226, 0.4),
+                            0 10px 30px rgba(0, 180, 216, 0.3);
+            }
+            50% {
+                box-shadow: 0 10px 30px rgba(138, 43, 226, 0.6),
+                            0 15px 40px rgba(0, 180, 216, 0.5),
+                            0 20px 50px rgba(0, 255, 128, 0.3);
+            }
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.8s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.5),
+                        0 20px 50px rgba(0, 180, 216, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(138, 43, 226, 0.4);
+            color: var(--white-80);
+            padding: 1rem 2.5rem !important;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 180px;
+            max-width: 200px;
+            font-size: 1rem;
+            animation: button-glow-outline 4s ease-in-out infinite 0.5s;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes button-glow-outline {
+            0%, 100% {
+                border-color: rgba(138, 43, 226, 0.4);
+                box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
+            }
+            50% {
+                border-color: rgba(0, 255, 128, 0.6);
+                box-shadow: 0 0 20px rgba(0, 255, 128, 0.3),
+                            0 0 30px rgba(138, 43, 226, 0.2);
+            }
+        }
+
+        .btn-outline:hover {
+            background: rgba(138, 43, 226, 0.15);
+            border-color: var(--accent-color);
+            color: var(--white);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 255, 128, 0.2);
+        }
+
+        /* Portfolio Filter */
+        .portfolio-filter {
+            padding: 3rem 0;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-filter::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(160, 0, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse-enhanced 15s ease-in-out infinite alternate;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            color: var(--white-80);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-gradient);
+            color: var(--white);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            padding: 2rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-grid::before {
+            content: '';
+            position: absolute;
+            bottom: -200px;
+            right: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 255, 150, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: pulse-enhanced 20s ease-in-out infinite alternate;
+        }
+
+        .portfolio-item {
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .portfolio-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            backdrop-filter: blur(15px);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(0, 255, 128, 0.4);
+            box-shadow: 0 25px 60px rgba(138, 43, 226, 0.25),
+                        0 30px 70px rgba(0, 180, 216, 0.2);
+        }
+
+        .portfolio-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-card:hover .portfolio-image {
+            transform: scale(1.05);
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-category {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.2);
+            color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .portfolio-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+            line-height: 1.3;
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .portfolio-description {
+            color: var(--white-80);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .portfolio-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white-60);
+            font-size: 0.95rem;
+        }
+
+        .stat i {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-link:hover {
+            gap: 1rem;
+            transform: translateX(5px);
+            color: var(--white);
+        }
+
+        /* Case Study Section */
+        .case-study-section {
+            padding: 6rem 0;
+            background: var(--bg-darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        .case-study-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 180, 216, 0.08) 100%);
+            border: 2px solid rgba(0, 180, 216, 0.2);
+            border-radius: 25px;
+            padding: 3rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            animation: float-card-enhanced 8s ease-in-out infinite;
+        }
+
+        .case-study-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .case-study-card:hover {
+            animation-play-state: paused;
+            transform: translateY(-15px) scale(1.03);
+            border-color: rgba(138, 43, 226, 0.4);
+            box-shadow: 0 25px 60px rgba(138, 43, 226, 0.25),
+                        0 30px 70px rgba(0, 180, 216, 0.2);
+        }
+
+        .case-study-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.2) 0%, rgba(0, 180, 216, 0.15) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: float-icon 3s ease-in-out infinite;
+            border: 2px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .case-study-card:hover .case-study-icon {
+            background: var(--primary-gradient);
+            color: var(--white);
+            transform: scale(1.15) rotate(15deg);
+            animation: none;
+            border-color: transparent;
+        }
+
+        .case-study-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--white) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .case-study-description {
+            color: var(--white-80);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-study-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--white-60);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 6rem 0;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 0, 180, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(120px);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse-enhanced 18s ease-in-out infinite alternate;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            border-radius: 25px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            animation: float-card-enhanced 7s ease-in-out infinite;
+        }
+
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.4s; }
+
+        .testimonial-card:hover {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 255, 128, 0.4);
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.25);
+        }
+
+        .testimonial-text {
+            color: var(--white-80);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            font-size: 3rem;
+            color: var(--accent-color);
+            opacity: 0.5;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            overflow: hidden;
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            color: var(--white);
+        }
+
+        .testimonial-info p {
+            color: var(--white-60);
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 6rem 0;
+            background: var(--bg-darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 150, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.6;
+            z-index: -1;
+            animation: pulse-enhanced 15s ease-in-out infinite alternate;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(15px);
+            animation: float-card-enhanced 6s ease-in-out infinite;
+        }
+
+        .stat-item:nth-child(2) { animation-delay: 0.15s; }
+        .stat-item:nth-child(3) { animation-delay: 0.3s; }
+        .stat-item:nth-child(4) { animation-delay: 0.45s; }
+
+        .stat-item:hover {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.05);
+            border-color: rgba(0, 255, 128, 0.4);
+            box-shadow: 0 20px 50px rgba(138, 43, 226, 0.25);
+        }
+
+        .stat-number-large {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label-large {
+            color: var(--white-80);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: rotate-enhanced 30s linear infinite;
+            z-index: -1;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(138, 43, 226, 0.08) 100%);
+            border: 2px solid rgba(138, 43, 226, 0.2);
+            border-radius: 30px;
+            padding: 4rem 3.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(25px);
+            animation: float-card-enhanced 10s ease-in-out infinite;
+            box-shadow: 0 30px 80px rgba(138, 43, 226, 0.2),
+                        0 40px 100px rgba(0, 180, 216, 0.15);
+        }
+
+        .cta-box:hover {
+            animation-play-state: paused;
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(0, 255, 128, 0.4);
+            box-shadow: 0 40px 100px rgba(138, 43, 226, 0.3),
+                        0 50px 120px rgba(0, 180, 216, 0.25);
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            animation: float-text-enhanced 3s ease-in-out infinite;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-description {
+            color: var(--white-80);
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+
+        /* Footer (same as about.html) */
+        .footer {
+            background: var(--bg-black);
+            border-top: 2px solid rgba(138, 43, 226, 0.2);
+            padding: 6rem 0 3rem;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-gradient);
+        }
+
+        .footer-brand {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            letter-spacing: -0.5px;
+            animation: text-glow-enhanced 3s ease-in-out infinite alternate;
+        }
+
+        .footer-description {
+            color: var(--white-80);
+            line-height: 1.8;
+            max-width: 350px;
+            font-size: 1.05rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--white-80);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
+            position: relative;
+            padding-left: 0;
+            transition: padding-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+            padding-left: 15px;
+            transform: translateX(5px);
+        }
+
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: -20px;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: var(--accent-color);
+        }
+
+        .footer-links a:hover::before {
+            left: 0;
+            opacity: 1;
+            animation: arrow-bounce 0.5s ease-in-out;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            color: var(--white-80);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1rem;
+            animation: float-text-enhanced 3s ease-in-out infinite;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        .social-link:nth-child(2) { animation-delay: 0.15s; }
+        .social-link:nth-child(3) { animation-delay: 0.3s; }
+        .social-link:nth-child(4) { animation-delay: 0.45s; }
+
+        .social-link:hover {
+            color: var(--white);
+            background: rgba(138, 43, 226, 0.2);
+            border-color: var(--accent-color);
+            animation: none;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+
+        .footer-copyright {
+            color: var(--white-60);
+            font-size: 0.95rem;
+            margin-top: 4rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+        }
+
+        /* Enhanced Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), 
+                        transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(12, 12, 29, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 5px;
+            border: 2px solid rgba(12, 12, 29, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #9d4edd 0%, #00c8ff 50%, #00ff9d 100%);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1199px) {
+            .page-title {
+                font-size: 3.5rem;
+            }
+            
+            .cta-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .page-title {
+                font-size: 3rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.15rem;
+            }
+            
+            .cta-title {
+                font-size: 2.2rem;
+            }
+            
+            .case-study-card,
+            .testimonial-card,
+            .stat-item {
+                padding: 2rem;
+            }
+            
+            .portfolio-content {
+                padding: 1.5rem;
+            }
+            
+            .btn-primary,
+            .btn-outline {
+                padding: 0.9rem 2rem !important;
+                min-width: 170px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .page-header {
+                padding: 120px 0 60px;
+            }
+            
+            .page-title {
+                font-size: 2.5rem;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .portfolio-filter,
+            .portfolio-grid,
+            .case-study-section,
+            .testimonials-section,
+            .stats-section,
+            .cta-section {
+                padding: 3rem 0;
+            }
+            
+            .cta-box {
+                padding: 3rem 2rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .filter-buttons {
+                gap: 0.75rem;
+            }
+            
+            .filter-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.95rem;
+            }
+            
+            .portfolio-stats {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+            
+            .stat-item {
+                padding: 1.5rem;
+            }
+            
+            .stat-number-large {
+                font-size: 2.5rem;
+            }
+            
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                max-width: 300px;
+                padding: 0.9rem 1.5rem !important;
+            }
+            
+            .rgb-particle {
+                width: 250px !important;
+                height: 250px !important;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-description {
+                font-size: 1.1rem;
+            }
+            
+            .btn-primary,
+            .btn-outline {
+                padding: 0.8rem 1.5rem !important;
+                min-width: 150px;
+                max-width: 280px;
+            }
+            
+            .case-study-card,
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+            
+            .case-study-icon {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .case-study-title {
+                font-size: 1.5rem;
+            }
+            
+            .stat-number-large {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- RGB Background Animation -->
+    <div class="rgb-background">
+        <div class="rgb-particle particle-1"></div>
+        <div class="rgb-particle particle-2"></div>
+        <div class="rgb-particle particle-3"></div>
+        <div class="rgb-particle particle-4"></div>
+        <div class="rgb-particle particle-5"></div>
+        <div class="rgb-particle particle-6"></div>
+        <div class="rgb-particle particle-7"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand animate-on-scroll" href="index.html">Nubien</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="portfolio.html">Portfolio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-3" href="contact.html" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">Start Project</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="page-title animate-on-scroll">Our Portfolio</h1>
+                    <p class="page-subtitle animate-on-scroll">
+                        Explore our cutting-edge AI projects and case studies. See how we've helped businesses transform with innovative technology solutions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Filter -->
+    <section class="portfolio-filter">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="portfolio-tag mb-4 animate-on-scroll">
+                        <span class="portfolio-tag-text">CATEGORIES</span>
+                        <span class="portfolio-tag-label">Filter Projects</span>
+                    </div>
+                    <h2 class="page-title mb-4 animate-on-scroll" style="font-size: 2.5rem;">
+                        Featured
+                        <span class="d-block" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Projects</span>
+                    </h2>
+                    <p class="page-subtitle animate-on-scroll" style="font-size: 1.1rem;">
+                        Browse through our diverse portfolio of AI implementations across various industries.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="filter-buttons animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="ai">AI Development</button>
+                <button class="filter-btn" data-filter="ml">Machine Learning</button>
+                <button class="filter-btn" data-filter="data">Data Analytics</button>
+                <button class="filter-btn" data-filter="automation">Automation</button>
+                <button class="filter-btn" data-filter="computer-vision">Computer Vision</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-grid">
+        <div class="container">
+            <div class="row g-4" id="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="ai, automation">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="AI-Powered Healthcare Platform" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">AI & Healthcare</span>
+                            <h3 class="portfolio-title">MedAI Diagnostic Platform</h3>
+                            <p class="portfolio-description">
+                                Developed an AI-powered diagnostic system that analyzes medical images with 98% accuracy, reducing diagnosis time by 70%.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>6 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>8 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>98% Accuracy</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="ml, data">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Financial Analytics Platform" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Finance & ML</span>
+                            <h3 class="portfolio-title">FinPredict Risk Analysis</h3>
+                            <p class="portfolio-description">
+                                Built a machine learning platform for real-time financial risk assessment, helping banks reduce fraudulent transactions by 85%.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>8 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>12 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>85% Reduction</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="automation, ai">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="E-commerce Automation" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">E-commerce & AI</span>
+                            <h3 class="portfolio-title">ShopSmart Inventory AI</h3>
+                            <p class="portfolio-description">
+                                Created an intelligent inventory management system that predicts demand and automates restocking, increasing efficiency by 60%.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>4 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>6 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>60% Efficiency</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="computer-vision, ml">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Manufacturing Quality Control" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Manufacturing & CV</span>
+                            <h3 class="portfolio-title">QualityVision Inspection</h3>
+                            <p class="portfolio-description">
+                                Implemented computer vision system for automated quality control in manufacturing, detecting defects with 99.5% accuracy.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>5 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>10 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>99.5% Accuracy</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="data, ai">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Customer Behavior Analytics" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Retail & Analytics</span>
+                            <h3 class="portfolio-title">CustomerInsight AI</h3>
+                            <p class="portfolio-description">
+                                Developed predictive analytics platform that analyzes customer behavior, increasing conversion rates by 45% for retail clients.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>7 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>9 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>45% Increase</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="col-lg-4 col-md-6 portfolio-item" data-category="automation, ml">
+                    <div class="portfolio-card">
+                        <div class="portfolio-image-container">
+                            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Supply Chain Optimization" class="portfolio-image">
+                        </div>
+                        <div class="portfolio-content">
+                            <span class="portfolio-category">Logistics & Automation</span>
+                            <h3 class="portfolio-title">SupplyChain Optimizer</h3>
+                            <p class="portfolio-description">
+                                Built an AI-driven supply chain optimization system that reduces logistics costs by 30% and improves delivery times by 25%.
+                            </p>
+                            <div class="portfolio-stats">
+                                <div class="stat">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>9 Months</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-users"></i>
+                                    <span>15 Team Members</span>
+                                </div>
+                                <div class="stat">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>30% Cost Reduction</span>
+                                </div>
+                            </div>
+                            <a href="#" class="portfolio-link">
+                                View Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5 animate-on-scroll">
+                <a href="contact.html" class="btn btn-outline" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">
+                    <i class="fas fa-briefcase me-2"></i> View More Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section class="case-study-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="portfolio-tag mb-4 animate-on-scroll">
+                        <span class="portfolio-tag-text">IN-DEPTH</span>
+                        <span class="portfolio-tag-label">Case Studies</span>
+                    </div>
+                    <h2 class="page-title mb-4 animate-on-scroll" style="font-size: 2.5rem;">
+                        Featured
+                        <span class="d-block" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Case Studies</span>
+                    </h2>
+                    <p class="page-subtitle animate-on-scroll" style="font-size: 1.1rem;">
+                        Dive deep into our most impactful projects and see the transformation we've delivered.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="case-study-card animate-on-scroll">
+                        <div class="case-study-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h3 class="case-study-title">Revolutionizing Healthcare Diagnostics</h3>
+                        <p class="case-study-description">
+                            Partnered with a leading hospital network to implement AI-powered diagnostic tools that reduced patient wait times by 65% and improved diagnostic accuracy by 40%.
+                        </p>
+                        <div class="case-study-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">65%</div>
+                                <div class="stat-label">Reduced Wait Time</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">40%</div>
+                                <div class="stat-label">Accuracy Improvement</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">$2.5M</div>
+                                <div class="stat-label">Annual Savings</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">12</div>
+                                <div class="stat-label">Months ROI</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="#" class="portfolio-link" style="font-size: 1.1rem;">
+                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="case-study-card animate-on-scroll">
+                        <div class="case-study-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3 class="case-study-title">Banking Fraud Detection System</h3>
+                        <p class="case-study-description">
+                            Developed a real-time fraud detection system for a major financial institution that identified 99.7% of fraudulent transactions while reducing false positives by 85%.
+                        </p>
+                        <div class="case-study-stats">
+                            <div class="stat-card">
+                                <div class="stat-number">99.7%</div>
+                                <div class="stat-label">Fraud Detection</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">85%</div>
+                                <div class="stat-label">Fewer False Alarms</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">$15M</div>
+                                <div class="stat-label">Fraud Prevented</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">8</div>
+                                <div class="stat-label">Months ROI</div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="#" class="portfolio-link" style="font-size: 1.1rem;">
+                                Read Full Case Study <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="portfolio-tag mb-4 animate-on-scroll">
+                        <span class="portfolio-tag-text">CLIENT VOICES</span>
+                        <span class="portfolio-tag-label">Testimonials</span>
+                    </div>
+                    <h2 class="page-title mb-4 animate-on-scroll" style="font-size: 2.5rem;">
+                        What Our Clients
+                        <span class="d-block" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Say About Us</span>
+                    </h2>
+                    <p class="page-subtitle animate-on-scroll" style="font-size: 1.1rem;">
+                        Hear from businesses that have transformed with our AI solutions.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">
+                            "Working with Nubien transformed our diagnostic capabilities. Their AI system not only improved accuracy but completely changed how we approach patient care. The results exceeded our expectations."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Dr. Sarah Johnson">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Dr. Sarah Johnson</h4>
+                                <p>Chief Medical Officer, MedTech Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">
+                            "The fraud detection system Nubien developed for us has been revolutionary. We've prevented millions in losses and the system continues to learn and improve. Their team's expertise is unmatched."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Michael Chen">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Michael Chen</h4>
+                                <p>VP of Security, Global Bank Inc.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="testimonial-card animate-on-scroll">
+                        <p class="testimonial-text">
+                            "Our supply chain efficiency improved dramatically after implementing Nubien's optimization system. The ROI was achieved in just 8 months, and our logistics costs have been reduced by over 30%."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Robert Martinez">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Robert Martinez</h4>
+                                <p>Operations Director, MegaRetail Corp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="portfolio-tag mb-4 animate-on-scroll">
+                        <span class="portfolio-tag-text">IMPACT</span>
+                        <span class="portfolio-tag-label">By The Numbers</span>
+                    </div>
+                    <h2 class="page-title mb-4 animate-on-scroll" style="font-size: 2.5rem;">
+                        Our Portfolio
+                        <span class="d-block" style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Impact</span>
+                    </h2>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number-large">200+</div>
+                    <div class="stat-label-large">Projects Completed</div>
+                </div>
+                
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number-large">98%</div>
+                    <div class="stat-label-large">Client Satisfaction</div>
+                </div>
+                
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number-large">$50M+</div>
+                    <div class="stat-label-large">Client ROI Generated</div>
+                </div>
+                
+                <div class="stat-item animate-on-scroll">
+                    <div class="stat-number-large">30+</div>
+                    <div class="stat-label-large">Industries Served</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="cta-box animate-on-scroll">
+                        <h2 class="cta-title mb-4">Ready to Start Your AI Journey?</h2>
+                        <p class="cta-description">
+                            Let's create something amazing together. Share your project ideas with us and let our AI experts bring them to life.
+                        </p>
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <a href="contact.html" class="btn btn-primary px-5 py-3" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">Start Your Project</a>
+                            <a href="contact.html" class="btn btn-outline px-5 py-3" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">
+                                <i class="fas fa-calendar me-2"></i> Schedule a Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="footer-brand mb-3">Nubien</h3>
+                    <p class="footer-description">
+                        Premium AI Agency & Studio delivering cutting-edge solutions for modern businesses. Redefining innovation with AI-powered technology.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title mb-3">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title mb-3">Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">AI Development</a></li>
+                        <li><a href="#">ML Consulting</a></li>
+                        <li><a href="#">Data Analytics</a></li>
+                        <li><a href="#">Automation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title mb-3">Connect</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter me-2"></i>Twitter
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin me-2"></i>LinkedIn
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-github me-2"></i>GitHub
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram me-2"></i>Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024 Nubien AI Studio. All rights reserved. | <a href="#" class="text-white-60" style="text-decoration: none;">Privacy Policy</a> | <a href="#" class="text-white-60" style="text-decoration: none;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Portfolio Filter Script -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll animation
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight - 100 && elementBottom > 0) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+
+        // Portfolio Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Filter portfolio items
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        const categories = item.getAttribute('data-category').split(',');
+                        
+                        if (categories.includes(filterValue)) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateY(30px)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    }
+                });
+            });
+        });
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial check
+            animateOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animate portfolio items on load
+            portfolioItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Add hover effect to cards
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.portfolio-card, .case-study-card, .testimonial-card, .stat-item');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    if (card.classList.contains('portfolio-card') || 
+                        card.classList.contains('case-study-card') ||
+                        card.classList.contains('testimonial-card')) {
+                        card.style.animationPlayState = 'paused';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (card.classList.contains('portfolio-card') || 
+                        card.classList.contains('case-study-card') ||
+                        card.classList.contains('testimonial-card')) {
+                        card.style.animationPlayState = 'running';
+                    }
+                });
+            });
+        });
+
+        // Particle animation enhancement
+        document.addEventListener('DOMContentLoaded', () => {
+            const particles = document.querySelectorAll('.rgb-particle');
+            
+            particles.forEach(particle => {
+                // Randomize initial position slightly
+                const randomX = Math.random() * 100 - 50;
+                const randomY = Math.random() * 100 - 50;
+                particle.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                
+                // Add subtle color animation
+                setInterval(() => {
+                    const hue = Math.floor(Math.random() * 360);
+                    particle.style.backgroundColor = `hsla(${hue}, 100%, 70%, 0.25)`;
+                }, 5000);
+            });
+        });
+
+        // Portfolio card image hover effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const portfolioCards = document.querySelectorAll('.portfolio-card');
+            
+            portfolioCards.forEach(card => {
+                const image = card.querySelector('.portfolio-image');
+                
+                card.addEventListener('mouseenter', () => {
+                    if (image) {
+                        image.style.transform = 'scale(1.05)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    if (image) {
+                        image.style.transform = 'scale(1)';
+                    }
+                });
+            });
+        });
+
+        // Animate stats counter
+        function animateCounter(element, targetValue, duration = 2000) {
+            const startValue = 0;
+            const increment = targetValue / (duration / 16); // 60fps
+            let currentValue = startValue;
+            
+            const timer = setInterval(() => {
+                currentValue += increment;
+                if (currentValue >= targetValue) {
+                    currentValue = targetValue;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(currentValue) + (targetValue > 100 ? '+' : '%');
+            }, 16);
+        }
+
+        // Animate stats when they come into view
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statItems = entry.target.querySelectorAll('.stat-number-large');
+                    statItems.forEach(stat => {
+                        const value = parseInt(stat.textContent);
+                        if (!isNaN(value)) {
+                            animateCounter(stat, value);
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    </script>
+</body>
+</html>

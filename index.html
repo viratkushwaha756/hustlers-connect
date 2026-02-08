@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HustlersConnect is a creator-focused growth and monetization agency for high-performing beauty creators who already have visibility but lack systems.">
+    <title>HustlersConnect </title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts - DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Fish Animation CSS - Enhanced with multiple colors */
+        .fish-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            overflow: hidden;
+        }
+        
+        .fish {
+            position: absolute;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        /* 12 Fish with different sizes, speeds, and colors */
+        .fish-1 { width: 85px; height: 42px; animation: swimAcross1 38s linear infinite; animation-delay: 0s; z-index: 9999; }
+        .fish-2 { width: 75px; height: 37px; animation: swimAcross2 42s linear infinite; animation-delay: 3s; z-index: 9999; }
+        .fish-3 { width: 65px; height: 32px; animation: swimAcross3 33s linear infinite; animation-delay: 6s; z-index: 9999; }
+        .fish-4 { width: 95px; height: 47px; animation: swimAcross4 47s linear infinite; animation-delay: 9s; z-index: 9999; }
+        .fish-5 { width: 55px; height: 27px; animation: swimAcross5 28s linear infinite; animation-delay: 12s; z-index: 9999; }
+        .fish-6 { width: 70px; height: 35px; animation: swimAcross6 36s linear infinite; animation-delay: 15s; z-index: 9999; }
+        .fish-7 { width: 80px; height: 40px; animation: swimAcross7 40s linear infinite; animation-delay: 18s; z-index: 9999; }
+        .fish-8 { width: 60px; height: 30px; animation: swimAcross8 31s linear infinite; animation-delay: 21s; z-index: 9999; }
+        .fish-9 { width: 90px; height: 45px; animation: swimAcross9 44s linear infinite; animation-delay: 24s; z-index: 9999; }
+        .fish-10 { width: 50px; height: 25px; animation: swimAcross10 26s linear infinite; animation-delay: 27s; z-index: 9999; }
+        .fish-11 { width: 65px; height: 32px; animation: swimAcross11 35s linear infinite; animation-delay: 30s; z-index: 9999; }
+        .fish-12 { width: 75px; height: 37px; animation: swimAcross12 39s linear infinite; animation-delay: 33s; z-index: 9999; }
+        
+        /* Different starting positions */
+        .fish-1 { top: 15%; left: -100px; }
+        .fish-2 { top: 30%; left: -150px; }
+        .fish-3 { top: 60%; left: -80px; }
+        .fish-4 { top: 25%; left: -200px; }
+        .fish-5 { top: 75%; left: -60px; }
+        .fish-6 { top: 40%; left: -120px; }
+        .fish-7 { top: 85%; left: -180px; }
+        .fish-8 { top: 50%; left: -90px; }
+        .fish-9 { top: 20%; left: -250px; }
+        .fish-10 { top: 65%; left: -70px; }
+        .fish-11 { top: 35%; left: -160px; }
+        .fish-12 { top: 55%; left: -110px; }
+        
+        .fish-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Different colored fish bodies */
+        .fish-1 .fish-body-main, .fish-1 .fish-tail { background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%); }
+        .fish-2 .fish-body-main, .fish-2 .fish-tail { background: linear-gradient(90deg, #ff416c 0%, #ff4b2b 100%); }
+        .fish-3 .fish-body-main, .fish-3 .fish-tail { background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%); }
+        .fish-4 .fish-body-main, .fish-4 .fish-tail { background: linear-gradient(90deg, #f46b45 0%, #eea849 100%); }
+        .fish-5 .fish-body-main, .fish-5 .fish-tail { background: linear-gradient(90deg, #8A2BE2 0%, #DA70D6 100%); }
+        .fish-6 .fish-body-main, .fish-6 .fish-tail { background: linear-gradient(90deg, #20B2AA 0%, #00CED1 100%); }
+        .fish-7 .fish-body-main, .fish-7 .fish-tail { background: linear-gradient(90deg, #FF4500 0%, #FF8C00 100%); }
+        .fish-8 .fish-body-main, .fish-8 .fish-tail { background: linear-gradient(90deg, #9C27B0 0%, #E91E63 100%); }
+        .fish-9 .fish-body-main, .fish-9 .fish-tail { background: linear-gradient(90deg, #3F51B5 0%, #2196F3 100%); }
+        .fish-10 .fish-body-main, .fish-10 .fish-tail { background: linear-gradient(90deg, #009688 0%, #4CAF50 100%); }
+        .fish-11 .fish-body-main, .fish-11 .fish-tail { background: linear-gradient(90deg, #FF9800 0%, #FFC107 100%); }
+        .fish-12 .fish-body-main, .fish-12 .fish-tail { background: linear-gradient(90deg, #E040FB 0%, #7B1FA2 100%); }
+        
+        .fish-body-main {
+            position: absolute;
+            width: 70%;
+            height: 100%;
+            border-radius: 50% 40% 40% 50%;
+            right: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .fish-tail {
+            position: absolute;
+            left: 0;
+            top: 20%;
+            width: 25%;
+            height: 60%;
+            border-radius: 50% 10% 10% 50%;
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+        
+        .fish-fin {
+            position: absolute;
+            top: 15%;
+            right: 20%;
+            width: 15%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: rotate(45deg);
+        }
+        
+        .fish-eye {
+            position: absolute;
+            width: 12%;
+            height: 25%;
+            background: white;
+            border-radius: 50%;
+            top: 35%;
+            right: 10%;
+            z-index: 2;
+        }
+        
+        .fish-eye:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            background: #0d0d2b;
+            border-radius: 50%;
+            top: 25%;
+            left: 25%;
+        }
+        
+        /* Bubble styles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatUp 4s infinite ease-in-out;
+        }
+        
+        /* Different colored bubbles for each fish */
+        .fish-1 .bubble-1, .fish-1 .bubble-2, .fish-1 .bubble-3 { background: rgba(106, 17, 203, 0.2); }
+        .fish-2 .bubble-1, .fish-2 .bubble-2 { background: rgba(255, 65, 108, 0.2); }
+        .fish-3 .bubble-1, .fish-3 .bubble-2 { background: rgba(17, 153, 142, 0.2); }
+        .fish-4 .bubble-1, .fish-4 .bubble-2, .fish-4 .bubble-3 { background: rgba(244, 107, 69, 0.2); }
+        .fish-5 .bubble-1, .fish-5 .bubble-2 { background: rgba(138, 43, 226, 0.2); }
+        .fish-6 .bubble-1, .fish-6 .bubble-2 { background: rgba(32, 178, 170, 0.2); }
+        .fish-7 .bubble-1, .fish-7 .bubble-2, .fish-7 .bubble-3 { background: rgba(255, 69, 0, 0.2); }
+        .fish-8 .bubble-1, .fish-8 .bubble-2 { background: rgba(156, 39, 176, 0.2); }
+        .fish-9 .bubble-1, .fish-9 .bubble-2, .fish-9 .bubble-3 { background: rgba(63, 81, 181, 0.2); }
+        .fish-10 .bubble-1, .fish-10 .bubble-2 { background: rgba(0, 150, 136, 0.2); }
+        .fish-11 .bubble-1, .fish-11 .bubble-2 { background: rgba(255, 152, 0, 0.2); }
+        .fish-12 .bubble-1, .fish-12 .bubble-2, .fish-12 .bubble-3 { background: rgba(224, 64, 251, 0.2); }
+        
+        .bubble-1 { width: 10px; height: 10px; top: 15px; right: 40px; animation-delay: 0s; }
+        .bubble-2 { width: 8px; height: 8px; top: 25px; right: 20px; animation-delay: 1s; }
+        .bubble-3 { width: 6px; height: 6px; top: 10px; right: 10px; animation-delay: 2s; }
+        
+        /* Fish swimming animations */
+        @keyframes swimAcross1 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -100px; }
+            25% { transform: translateX(0) translateY(40px) scale(1); }
+            50% { transform: translateX(0) translateY(-20px) scale(0.95); }
+            75% { transform: translateX(0) translateY(30px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross2 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -150px; }
+            20% { transform: translateX(0) translateY(-30px) scale(1); }
+            40% { transform: translateX(0) translateY(20px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-25px) scale(1); }
+            80% { transform: translateX(0) translateY(15px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross3 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -80px; }
+            30% { transform: translateX(0) translateY(25px) scale(1); }
+            60% { transform: translateX(0) translateY(-15px) scale(0.95); }
+            90% { transform: translateX(0) translateY(20px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross4 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -200px; }
+            15% { transform: translateX(0) translateY(-35px) scale(1); }
+            35% { transform: translateX(0) translateY(25px) scale(0.9); }
+            55% { transform: translateX(0) translateY(-20px) scale(1); }
+            75% { transform: translateX(0) translateY(30px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross5 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -60px; }
+            25% { transform: translateX(0) translateY(20px) scale(1); }
+            50% { transform: translateX(0) translateY(-10px) scale(0.95); }
+            75% { transform: translateX(0) translateY(15px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross6 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -120px; }
+            20% { transform: translateX(0) translateY(-25px) scale(1); }
+            40% { transform: translateX(0) translateY(15px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-20px) scale(1); }
+            80% { transform: translateX(0) translateY(10px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross7 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -180px; }
+            25% { transform: translateX(0) translateY(30px) scale(1); }
+            50% { transform: translateX(0) translateY(-25px) scale(0.95); }
+            75% { transform: translateX(0) translateY(35px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross8 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -90px; }
+            30% { transform: translateX(0) translateY(20px) scale(1); }
+            60% { transform: translateX(0) translateY(-15px) scale(0.95); }
+            90% { transform: translateX(0) translateY(25px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross9 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -250px; }
+            20% { transform: translateX(0) translateY(-40px) scale(1); }
+            40% { transform: translateX(0) translateY(30px) scale(0.9); }
+            60% { transform: translateX(0) translateY(-35px) scale(1); }
+            80% { transform: translateX(0) translateY(25px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross10 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -70px; }
+            25% { transform: translateX(0) translateY(15px) scale(1); }
+            50% { transform: translateX(0) translateY(-8px) scale(0.95); }
+            75% { transform: translateX(0) translateY(12px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross11 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -160px; }
+            20% { transform: translateX(0) translateY(25px) scale(1); }
+            40% { transform: translateX(0) translateY(-15px) scale(0.9); }
+            60% { transform: translateX(0) translateY(20px) scale(1); }
+            80% { transform: translateX(0) translateY(-10px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        @keyframes swimAcross12 {
+            0% { transform: translateX(0) translateY(0) scale(1); left: -110px; }
+            25% { transform: translateX(0) translateY(-20px) scale(1); }
+            50% { transform: translateX(0) translateY(15px) scale(0.95); }
+            75% { transform: translateX(0) translateY(-15px) scale(1); }
+            100% { transform: translateX(0) translateY(0) scale(1); left: 100%; }
+        }
+        
+        /* Scared animation */
+        @keyframes swimFastScared {
+            0% { transform: translateX(0) translateY(0) scale(1.2); }
+            20% { transform: translateX(30px) translateY(-20px) scale(1.3); }
+            40% { transform: translateX(60px) translateY(15px) scale(1.4); }
+            60% { transform: translateX(90px) translateY(-10px) scale(1.3); }
+            80% { transform: translateX(120px) translateY(20px) scale(1.2); }
+            100% { transform: translateX(150px) translateY(0) scale(1); }
+        }
+        
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); opacity: 0.7; }
+            50% { transform: translateY(-25px); opacity: 1; }
+        }
+        
+        .fish:hover .fish-body-main {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .fish.scared {
+            animation: swimFastScared 1.5s forwards ease-out !important;
+            z-index: 10000 !important;
+        }
+        
+        .fish.scared .fish-body-main {
+            filter: brightness(1.2);
+        }
+        
+        /* Background bubbles */
+        .background-bubble {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatRandom 15s infinite ease-in-out;
+            opacity: 0.1;
+        }
+        
+        @media (max-width: 768px) {
+            .fish-container {
+                display: none;
+            }
+        }
+        
+        /* Your existing CSS would be below */
+        /* Since you mentioned you have style.css, I'm not including the existing styles here */
+    </style>
+    
+    <!-- Your existing style.css link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fish Animation Container - Multi-color fish -->
+    <div class="fish-container" id="fishContainer">
+        <!-- 12 Different colored fish -->
+        <div class="fish fish-1">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-2">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-3">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-4">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-5">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-6">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-7">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-8">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-9">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-10">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-11">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+            </div>
+        </div>
+        
+        <div class="fish fish-12">
+            <div class="fish-body">
+                <div class="fish-tail"></div>
+                <div class="fish-body-main"></div>
+                <div class="fish-fin"></div>
+                <div class="fish-eye"></div>
+                <div class="bubble bubble-1"></div>
+                <div class="bubble bubble-2"></div>
+                <div class="bubble bubble-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation - YOUR EXISTING CODE -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">HustlersConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="service.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="testimonial.html">Testimonial</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="faq.html">FAQ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-3" href="contact.html" style="padding: 1rem 2.5rem !important; min-width: 180px; max-width: 200px;">Get In Touch</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - YOUR EXISTING CODE -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="tag-badge">
+                        <span class="badge-text">PREMIUM</span>
+                        <span class="badge-label">Creator Growth Agency</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="gradient-text">From Influencer to Business Owner</span>
+                    </h1>
+                    <p class="hero-description">
+                        We are a creator-focused growth and monetization agency for high-performing makeup artists, beauty creators, and personal brands who already have visibility but lack systems. We operate at the intersection of content dominance, brand leverage, monetization systems, and operational delegation.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="contact.html" class="btn btn-primary me-3">Get in Touch</a>
+                        <a href="#what-we-are" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-image-wrapper">
+                        <div class="hero-image-placeholder">
+                            <img src="asset/WhatsApp Image 2025-12-23 at 12.55.51 PM.jpeg" alt="Creator Working" class="img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Are Section - YOUR EXISTING CODE -->
+    <section class="what-we-are-section" id="what-we-are">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h2 class="section-title">What HustlersConnect Is</h2>
+                    <p class="section-description">
+                        This is not a beginner agency. This is not a freelancer collective. This is not a "we post reels for you" service. We are the backend system that transforms high-visibility creators into sustainable businesses.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="info-title">Our Promise</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            We deliver relief + scale. We don't add more work to your plate—we become the backend.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="info-title">Not For Beginners</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Built for creators with 300K+ followers who already have fame, audience trust, and demand.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="info-title">Systems, Not Posts</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            We build infrastructure: personal brand websites, content strategy, negotiation systems, and monetization.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="info-title">Proven Results</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Already operating at scale with celebrity-level creators doing brand collaborations, events, and masterclasses.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Built For Section - YOUR EXISTING CODE -->
+    <section class="built-for-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h2 class="section-title">Who We Work With</h2>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="info-title">Built For</h3>
+                        <ul style="text-align: left; color: var(--white-80); padding-left: 1.5rem;">
+                            <li>Celebrity makeup artists</li>
+                            <li>High-visibility beauty creators</li>
+                            <li>Influencers with 300K+ followers</li>
+                            <li>Creators doing brand collaborations</li>
+                            <li>Those running masterclasses/workshops</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 class="info-title">They Already Have</h3>
+                        <ul style="text-align: left; color: var(--white-80); padding-left: 1.5rem;">
+                            <li>Fame & visibility</li>
+                            <li>Audience trust</li>
+                            <li>Demand</li>
+                            <li>Brand recognition</li>
+                            <li>Content creation skills</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="client-card">
+                        <div class="client-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h3 class="info-title">What They Lack</h3>
+                        <ul style="text-align: left; color: var(--white-80); padding-left: 1.5rem;">
+                            <li>Time for strategy</li>
+                            <li>Business systems</li>
+                            <li>Negotiation leverage</li>
+                            <li>Financial clarity</li>
+                            <li>Operational backend</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto text-center">
+                    <div class="problem-card">
+                        <h3 class="problem-title">Not For</h3>
+                        <p class="section-description" style="margin-bottom: 0;">
+                            Beginners under 50K followers • Exposure-seekers • Cheap reel-only clients • Micromanagers • Anyone who doesn't respect premium positioning
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section - YOUR EXISTING CODE -->
+    <section class="problems-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h2 class="section-title">The Real Problems We Solve</h2>
+                    <p class="section-description">
+                        We are not selling reels, websites, or management. We are selling control and business ownership.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="problem-card">
+                        <h3 class="problem-title">Why Creators Come to HustlersConnect</h3>
+                        <ul style="color: var(--white-80); padding-left: 1.5rem; margin-bottom: 0;">
+                            <li>Income is inconsistent and unpredictable</li>
+                            <li>Brand deals are constantly underpriced</li>
+                            <li>Content goes viral but isn't strategic</li>
+                            <li>Everything depends on the creator personally</li>
+                            <li>No backend systems, no ownership structure</li>
+                            <li>Platforms own the audience, brands dictate pricing</li>
+                            <li>Creators burn out from doing everything</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="problem-card">
+                        <h3 class="problem-title">HustlersConnect Centralizes Everything</h3>
+                        <div class="row mt-3">
+                            <div class="col-md-6">
+                                <h4 style="color: var(--white); margin-bottom: 1rem; font-size: 1.1rem;">Before HustlersConnect</h4>
+                                <ul style="color: var(--white-80); padding-left: 1.5rem;">
+                                    <li>High effort, low structure</li>
+                                    <li>Random brand deals</li>
+                                    <li>Scattered opportunities</li>
+                                    <li>Overworked creator</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.1rem;">After HustlersConnect</h4>
+                                <ul style="color: var(--white-80); padding-left: 1.5rem;">
+                                    <li>Clear positioning & premium pricing</li>
+                                    <li>Structured content strategy</li>
+                                    <li>Delegated execution systems</li>
+                                    <li>Scalable income streams</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Build Section - YOUR EXISTING CODE -->
+    <section class="what-we-are-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto text-center">
+                    <h2 class="section-title">What We Build</h2>
+                    <p class="section-description">
+                        We build infrastructure, not quick wins. This is how influencers become business owners.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="info-title">Conversion Hubs</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Personal brand websites that act as your business headquarters, not just portfolios.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chess-board"></i>
+                        </div>
+                        <h3 class="info-title">Strategic Content</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Content strategy aligned with both growth and monetization objectives, not just virality.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3 class="info-title">Brand Protection</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Brand collaboration negotiation that protects your value and maximizes your earnings.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3 class="info-title">Monetization Systems</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Revenue streams beyond sponsorships: products, courses, memberships, and partnerships.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="info-title">Operational Automation</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Delegation systems that reduce creator workload by 60-80% while maintaining quality.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="info-title">Measurable Outcomes</h3>
+                        <p class="section-description" style="margin-bottom: 0; font-size: 0.95rem;">
+                            Followers grow with intent, monthly income becomes predictable, business assets are built.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proof Section - YOUR EXISTING CODE -->
+    <section class="built-for-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="problem-card">
+                        <h3 class="problem-title">Proof of Work: Flagship Client</h3>
+                        <div class="row mt-3 align-items-center">
+                            <div class="col-md-8">
+                                <h4 style="color: var(--primary-color); margin-bottom: 1rem;">Chirag Sharma - 1.3M+ Instagram Followers</h4>
+                                <ul style="color: var(--white-80); padding-left: 1.5rem; margin-bottom: 1rem;">
+                                    <li>Celebrity-level visibility in beauty space</li>
+                                    <li>High-volume brand collaborations</li>
+                                    <li>Events, podcasts, and masterclasses</li>
+                                    <li>Multiple revenue streams</li>
+                                </ul>
+                                <p style="color: var(--white-80); margin-bottom: 0;">
+                                    <strong>HustlersConnect operates as:</strong> Manager • Strategist • Negotiator • Backend Operator
+                                </p>
+                                <p style="color: var(--white-80); margin-top: 1rem; font-style: italic;">
+                                    This is not theory. It is already operating at scale.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <div class="client-icon" style="width: 120px; height: 120px; font-size: 3rem;">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section - YOUR EXISTING CODE -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="cta-title">Ready to Transform Your Creator Business?</h2>
+                    <p class="section-description">
+                        If you're a high-performing creator tired of being overworked and underpaid, let's build your business backend together.
+                    </p>
+                    <div class="hero-buttons justify-content-center">
+                        <a href="contact.html" class="btn btn-primary me-3">Schedule a Strategy Call</a>
+                        <a href="service.html" class="btn btn-outline">View Our Services</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - YOUR EXISTING CODE -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h3 class="footer-brand">Hustler</h3>
+                    <p class="footer-description">
+                        Premium Creator Growth & Monetization Agency for high-performing beauty creators and personal brands.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h4 class="footer-title">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="testimonial.html">Testimonials</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h4 class="footer-title">Connect With Us</h4>
+                    <p class="footer-description" style="margin-bottom: 1.5rem;">
+                        For serious creators ready to build a real business.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary" style="padding: 0.8rem 2rem !important;">Get Started</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="footer-copyright">&copy; 2025 HustlersConnect. All rights reserved. Creator Growth Agency.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS - YOUR EXISTING CODE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- JavaScript - YOUR EXISTING CODE + Enhanced Fish Animation JS -->
+    <script>
+        // Your existing navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Your existing smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Your existing fade-in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Your existing cards fade-in
+        document.querySelectorAll('.info-card, .client-card, .problem-card').forEach((el) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+
+        // ENHANCED FISH ANIMATION JAVASCRIPT - Multiple colors
+        document.addEventListener('DOMContentLoaded', function() {
+            const fishContainer = document.getElementById('fishContainer');
+            const fishElements = document.querySelectorAll('.fish');
+            
+            // Create background bubbles
+            createBackgroundBubbles();
+            
+            // Fish interaction
+            fishElements.forEach(fish => {
+                // Mouse hover - scared effect
+                fish.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('scared')) {
+                        makeFishScared(this);
+                    }
+                });
+                
+                // Touch event for mobile
+                fish.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    if (!this.classList.contains('scared')) {
+                        makeFishScared(this);
+                    }
+                });
+                
+                // Click for more bubbles
+                fish.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    createBubbleBurst(this);
+                });
+            });
+            
+            // Function to make fish scared
+            function makeFishScared(fishElement) {
+                // Add scared class
+                fishElement.classList.add('scared');
+                
+                // Create scared bubbles
+                for (let i = 0; i < 6; i++) {
+                    createScaredBubble(fishElement);
+                }
+                
+                // Remove scared class after animation
+                setTimeout(() => {
+                    if (fishElement.parentNode) {
+                        fishElement.classList.remove('scared');
+                        
+                        // Reset to original animation but from new position
+                        const animationClass = Array.from(fishElement.classList).find(cls => cls.startsWith('fish-'));
+                        
+                        // Reset animation
+                        fishElement.style.animation = 'none';
+                        void fishElement.offsetWidth; // Trigger reflow
+                        
+                        // Set new position (off screen to right)
+                        fishElement.style.left = '100%';
+                        fishElement.style.top = Math.random() * 80 + 10 + '%';
+                        
+                        // Get animation duration based on fish class
+                        const duration = getAnimationDuration(animationClass);
+                        
+                        // Restart animation with delay
+                        setTimeout(() => {
+                            fishElement.style.animation = `${getAnimationName(animationClass)} ${duration}s linear infinite`;
+                        }, 100);
+                    }
+                }, 1500);
+            }
+            
+            // Create bubble burst effect
+            function createBubbleBurst(fishElement) {
+                const rect = fishElement.getBoundingClientRect();
+                const fishColor = window.getComputedStyle(fishElement.querySelector('.fish-body-main')).backgroundImage;
+                
+                for (let i = 0; i < 10; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+                    bubble.style.position = 'absolute';
+                    bubble.style.width = Math.random() * 12 + 4 + 'px';
+                    bubble.style.height = bubble.style.width;
+                    bubble.style.left = rect.left + Math.random() * 60 + 'px';
+                    bubble.style.top = rect.top + Math.random() * 40 + 'px';
+                    bubble.style.background = fishColor.replace('linear-gradient', 'radial-gradient').replace('90deg', 'circle');
+                    bubble.style.opacity = '0.4';
+                    bubble.style.borderRadius = '50%';
+                    bubble.style.animation = `floatUp ${Math.random() * 2 + 1}s forwards ease-out`;
+                    
+                    fishContainer.appendChild(bubble);
+                    
+                    // Remove bubble after animation
+                    setTimeout(() => {
+                        if (bubble.parentNode) {
+                            bubble.parentNode.removeChild(bubble);
+                        }
+                    }, 2000);
+                }
+            }
+            
+            // Create scared bubble effect
+            function createScaredBubble(fishElement) {
+                const rect = fishElement.getBoundingClientRect();
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.position = 'absolute';
+                bubble.style.width = Math.random() * 8 + 3 + 'px';
+                bubble.style.height = bubble.style.width;
+                bubble.style.left = rect.left + Math.random() * 60 - 30 + 'px';
+                bubble.style.top = rect.top + Math.random() * 50 - 25 + 'px';
+                bubble.style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+                bubble.style.borderRadius = '50%';
+                bubble.style.animation = `floatUp ${Math.random() * 1 + 0.5}s forwards ease-out`;
+                
+                fishContainer.appendChild(bubble);
+                
+                // Remove bubble
+                setTimeout(() => {
+                    if (bubble.parentNode) {
+                        bubble.parentNode.removeChild(bubble);
+                    }
+                }, 1500);
+            }
+            
+            // Create background bubbles
+            function createBackgroundBubbles() {
+                for (let i = 0; i < 25; i++) {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'background-bubble';
+                    bubble.style.width = Math.random() * 25 + 5 + 'px';
+                    bubble.style.height = bubble.style.width;
+                    bubble.style.left = Math.random() * 100 + '%';
+                    bubble.style.top = Math.random() * 100 + '%';
+                    
+                    // Random pastel colors
+                    const colors = [
+                        'rgba(106, 17, 203, 0.05)',
+                        'rgba(255, 65, 108, 0.05)',
+                        'rgba(17, 153, 142, 0.05)',
+                        'rgba(244, 107, 69, 0.05)',
+                        'rgba(138, 43, 226, 0.05)',
+                        'rgba(32, 178, 170, 0.05)',
+                        'rgba(255, 69, 0, 0.05)',
+                        'rgba(255, 255, 255, 0.05)'
+                    ];
+                    
+                    bubble.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    bubble.style.animation = `floatUp ${Math.random() * 20 + 10}s infinite ease-in-out`;
+                    bubble.style.animationDelay = Math.random() * 10 + 's';
+                    
+                    fishContainer.appendChild(bubble);
+                }
+            }
+            
+            // Helper functions
+            function getAnimationDuration(fishClass) {
+                switch(fishClass) {
+                    case 'fish-1': return 38;
+                    case 'fish-2': return 42;
+                    case 'fish-3': return 33;
+                    case 'fish-4': return 47;
+                    case 'fish-5': return 28;
+                    case 'fish-6': return 36;
+                    case 'fish-7': return 40;
+                    case 'fish-8': return 31;
+                    case 'fish-9': return 44;
+                    case 'fish-10': return 26;
+                    case 'fish-11': return 35;
+                    case 'fish-12': return 39;
+                    default: return 35;
+                }
+            }
+            
+            function getAnimationName(fishClass) {
+                return fishClass.replace('-', 'Across');
+            }
+            
+            // Add occasional fish school effect
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const randomFish = fishElements[Math.floor(Math.random() * fishElements.length)];
+                    if (!randomFish.classList.contains('scared')) {
+                        randomFish.style.animationPlayState = 'paused';
+                        setTimeout(() => {
+                            randomFish.style.animationPlayState = 'running';
+                        }, 800);
+                    }
+                }
+            }, 12000);
+        });
+    </script>
+</body>
+</html>

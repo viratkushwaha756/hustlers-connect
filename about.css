@@ -1,0 +1,885 @@
+/* about.css - About Page Styles */
+
+/* About Hero Section */
+.about-hero {
+    background: transparent;
+    padding-top: 140px;
+    position: relative;
+    overflow: hidden;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+
+.about-hero .tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--neutral-200);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.about-hero .badge-text {
+    background: var(--professional-blue);
+    color: var(--white);
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.about-hero .badge-label {
+    color: var(--neutral-700);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.about-hero .hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+    color: var(--navy-blue);
+}
+
+.about-hero .gradient-text {
+    background: linear-gradient(135deg, var(--navy-blue) 0%, var(--professional-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+
+.about-hero .hero-description {
+    font-size: 1.15rem;
+    color: var(--neutral-700);
+    line-height: 1.8;
+    max-width: 800px;
+    margin-bottom: 3rem;
+    font-weight: 500;
+}
+
+/* About Section */
+.about-section {
+    padding: 4rem 0;
+    background: var(--white);
+    position: relative;
+    border-top: 1px solid var(--neutral-100);
+}
+
+.about-card {
+    background: var(--white);
+    border: 1px solid var(--neutral-200);
+    border-radius: 16px;
+    padding: 3.5rem;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 3rem;
+}
+
+.about-card:last-child {
+    margin-bottom: 0;
+}
+
+.about-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    border-color: var(--professional-blue);
+}
+
+.about-icon {
+    width: 70px;
+    height: 70px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--professional-blue);
+    font-size: 1.8rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.about-subtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--navy-blue);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.about-text {
+    color: var(--neutral-700);
+    line-height: 1.7;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-text:last-child {
+    margin-bottom: 0;
+}
+
+/* Philosophy Section */
+.philosophy-section {
+    padding: 6rem 0;
+    background: var(--stone-100);
+    position: relative;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+    color: var(--navy-blue);
+}
+
+.philosophy-card {
+    background: var(--white);
+    border: 1px solid var(--neutral-200);
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.philosophy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border-color: var(--professional-blue);
+}
+
+.philosophy-card .philosophy-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(37, 99, 235, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    color: var(--professional-blue);
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
+}
+
+.philosophy-statement {
+    color: var(--navy-blue);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* How We Work Section */
+.how-we-work-section {
+    padding: 6rem 0;
+    background: var(--white);
+    position: relative;
+    border-top: 1px solid var(--neutral-100);
+}
+
+.work-principle {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: var(--stone-100);
+    border-radius: 12px;
+    border-left: 4px solid var(--professional-blue);
+    transition: all 0.3s ease;
+}
+
+.work-principle:last-child {
+    margin-bottom: 0;
+}
+
+.work-principle:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: var(--white);
+}
+
+.principle-number {
+    width: 50px;
+    height: 50px;
+    background: var(--professional-blue);
+    color: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.5rem;
+}
+
+.principle-content {
+    flex: 1;
+}
+
+.principle-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--navy-blue);
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+}
+
+/* Proof Section */
+.proof-section {
+    padding: 4rem 0;
+    background: var(--stone-100);
+    position: relative;
+    border-top: 1px solid var(--neutral-100);
+}
+
+.proof-card {
+    background: var(--white);
+    border: 1px solid var(--neutral-200);
+    border-radius: 16px;
+    padding: 3.5rem;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.proof-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    border-color: var(--professional-blue);
+}
+
+.proof-badge {
+    display: inline-block;
+    background: var(--sage-green);
+    color: var(--white);
+    padding: 0.5rem 1.5rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+}
+
+.vision-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.vision-list li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.8rem;
+    color: var(--neutral-700);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.vision-list li:last-child {
+    margin-bottom: 0;
+}
+
+.vision-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--sage-green);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Vision Section */
+.vision-section {
+    padding: 6rem 0;
+    background: var(--white);
+    position: relative;
+    border-top: 1px solid var(--neutral-100);
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 5rem 3rem;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(255, 255, 255, 0.1));
+    border-radius: 16px;
+    margin: 4rem auto;
+    max-width: 900px;
+    border: 1px solid var(--neutral-200);
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+    z-index: 0;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    color: var(--navy-blue);
+}
+
+.cta-description {
+    color: var(--neutral-700);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Footer */
+.footer {
+    background: var(--navy-blue);
+    border-top: none;
+    padding: 4rem 0 2rem;
+    position: relative;
+    margin-top: 4rem;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--professional-blue);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--white) 0%, var(--navy-blue-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-brand::before {
+    content: "▣";
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.footer-description {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    max-width: 350px;
+    font-size: 0.95rem;
+}
+
+.footer-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+    padding-left: 5px;
+}
+
+.footer-links a::before {
+    content: '→';
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.footer-links a:hover::before {
+    opacity: 1;
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Navigation Styles */
+.navbar {
+    background: var(--navy-blue);
+    backdrop-filter: blur(20px) saturate(180%);
+    padding: 1rem 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    position: relative;
+    border-bottom: none;
+    box-shadow: 0 4px 20px rgba(30, 58, 138, 0.1);
+}
+
+.navbar.scrolled {
+    background: var(--navy-blue);
+    box-shadow: 0 8px 32px rgba(30, 58, 138, 0.15);
+    padding: 0.8rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--white) 0%, var(--navy-blue-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    padding: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-brand::before {
+    content: "▣";
+    font-size: 1.5rem;
+    color: var(--white);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 600;
+    margin: 0 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--white) !important;
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+}
+
+.navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    width: 1.2em;
+    height: 1.2em;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--professional-blue);
+    border: none;
+    color: var(--white);
+    padding: 1rem 2.5rem !important;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    min-width: 180px;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.btn-primary:hover {
+    background: var(--professional-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary i {
+    font-size: 1.1rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--professional-blue);
+    color: var(--professional-blue);
+    padding: 1rem 2.5rem !important;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 180px;
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-outline:hover {
+    background: var(--professional-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1199px) {
+    .about-hero .hero-title {
+        font-size: 3rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.8rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .cta-title {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .about-hero {
+        padding-top: 120px;
+        min-height: auto;
+        text-align: center;
+    }
+    
+    .about-hero .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .about-hero .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    .about-section,
+    .philosophy-section,
+    .how-we-work-section,
+    .proof-section,
+    .vision-section {
+        padding: 4rem 0;
+    }
+    
+    .about-card {
+        padding: 3rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.6rem;
+    }
+    
+    .work-principle {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+    
+    .principle-number {
+        margin-top: 0;
+    }
+    
+    .cta-section {
+        padding: 4rem 2rem;
+        margin: 3rem 1rem;
+    }
+    
+    .cta-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .about-hero {
+        padding-top: 100px;
+        padding-bottom: 3rem;
+    }
+    
+    .about-hero .hero-title {
+        font-size: 2.2rem;
+    }
+    
+    .about-hero .hero-description {
+        font-size: 1.05rem;
+    }
+    
+    .about-card {
+        padding: 2.5rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .about-text {
+        font-size: 1rem;
+    }
+    
+    .philosophy-card {
+        padding: 2rem;
+    }
+    
+    .philosophy-statement {
+        font-size: 1.1rem;
+    }
+    
+    .proof-card {
+        padding: 2.5rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 575px) {
+    .about-hero .hero-title {
+        font-size: 1.8rem;
+    }
+    
+    .about-card {
+        padding: 2rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .about-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .vision-list li {
+        font-size: 0.95rem;
+    }
+    
+    .principle-title {
+        font-size: 1.2rem;
+    }
+    
+    .cta-title {
+        font-size: 1.8rem;
+    }
+    
+    .cta-description {
+        font-size: 1rem;
+    }
+}
+
+/* Floating Elements for About Page */
+.floating-element-about-1 {
+    position: fixed;
+    top: 15%;
+    left: 5%;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.floating-element-about-2 {
+    position: fixed;
+    bottom: 20%;
+    right: 10%;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, rgba(94, 234, 212, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* Animation Classes */
+.about-card,
+.philosophy-card,
+.proof-card,
+.work-principle {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.about-card.visible,
+.philosophy-card.visible,
+.proof-card.visible,
+.work-principle.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--neutral-100);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--professional-blue);
+    border-radius: 5px;
+    border: 2px solid var(--neutral-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--professional-blue-dark);
+}
+
+/* Print Styles */
+@media print {
+    .about-card,
+    .philosophy-card,
+    .proof-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .about-card:hover,
+    .philosophy-card:hover,
+    .proof-card:hover {
+        transform: none;
+    }
+    
+    .floating-element-about-1,
+    .floating-element-about-2 {
+        display: none;
+    }
+}
